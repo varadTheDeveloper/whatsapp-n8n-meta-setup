@@ -2,6 +2,12 @@
 
 You are reproducing a WhatsApp Cloud API → n8n auto-reply bot for a human. Follow this file before anything else.
 
+> **Working on Vulturus (the live real-estate bot)?** Its full current system — both n8n workflows, all code,
+> prompts, sheet/form/data-table schemas and a step-by-step rebuild guide — is in
+> [`workflows/vulturus/v5/`](workflows/vulturus/v5/README.md). Use [`REBUILD.md`](workflows/vulturus/v5/REBUILD.md)
+> to recreate it on any n8n. Vulturus uses **Gupshup** as the WhatsApp provider, so sections 1–7 below
+> (direct Meta Cloud API setup) apply only if you move it back to Meta. The safety rules in §3 and §7 always apply.
+
 ## 1. Order of operations (do not reorder)
 
 1. **Concepts** — confirm what the human already has (Meta account, business portfolio, n8n instance URL). → `docs/01`
@@ -76,4 +82,4 @@ See `troubleshooting.md`. The two big ones:
 - **Switching n8n instances: deactivate the old WhatsApp Trigger workflow FIRST, then activate the new one.** Deactivating deletes the app's webhook subscription, so doing it second would cut off the new instance. Afterwards, check Meta → Webhooks → *WhatsApp Business Account* callback URL. (`docs/16`)
 - **Safest bot test:** on a copy, replace the WhatsApp Trigger with a Code node *of the same name* that returns a sample payload, plus a Manual Trigger in front. No trigger means nothing can listen to Meta.
 - **Self-hosted n8n needs its own Google OAuth client.** Publish the consent screen to *In production*, otherwise refresh tokens expire after 7 days.
-- Current project state and open items: [`sessions/2026-11-08-vulturus-session.md`](sessions/2026-11-08-vulturus-session.md).
+- Current project state and open items: [`workflows/vulturus/v5/README.md`](workflows/vulturus/v5/README.md) (older: `sessions/`).

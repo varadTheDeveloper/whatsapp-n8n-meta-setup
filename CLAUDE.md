@@ -5,21 +5,23 @@ back up before changing a live workflow, test on a copy, get the owner's OK befo
 
 ## Current project: Vulturus (WhatsApp real-estate bot for Pune, n8n + Gupshup)
 
-- **Live version:** `workflows/vulturus/v4/` — architecture, node map, data tables, deploy steps in its `README.md`.
-- **Next version (in progress):** `workflows/vulturus/v5-rent-wip/` — rent support, buy/rent buttons, faster replies.
-  The to-do list is in `workflows/vulturus/v5-rent-wip/STATUS.md`. Start there.
-- Older material: `workflows/vulturus/*.json` (v1/v2 exports), `docs/11`–`16`, `sessions/`.
+- **Live version: `workflows/vulturus/v5/`** — start with its `README.md` (architecture, broker commands, open items).
+  Both live workflows are there as templates (`templates/`), with all code (`code/`), prompts, schemas of
+  every sheet / form / data table, and tools to render them for import or refresh them from n8n.
+- **Rebuilding on a new n8n, or repairing:** follow `workflows/vulturus/v5/REBUILD.md` step by step.
+- History only (don't edit): `workflows/vulturus/v4/`, `v5-rent-wip/`, `workflows/vulturus/*.json` (v1/v2), `docs/11`–`16`, `sessions/`.
 
 ## Working on the Brain
 
-- Edit `src/head.js`, `src/templates.js`, `src/tail.js`; never edit a built `brain.js` by hand.
-- Build + test from `workflows/vulturus/v4`:
+- Edit `code/src/head.js`, `code/src/templates.js`, `code/src/tail.js`; never edit the built `code/brain.js` by hand.
+- Build + test from `workflows/vulturus/v5`:
   ```bash
-  node build.js                       # v4 → code/brain.js
-  node test/run.js
-  node build.js ../v5-rent-wip        # v5 → v5-rent-wip/brain.js
-  BRAIN=../v5-rent-wip/brain.js node ../v5-rent-wip/test-rent.js
+  node tools/build-brain.js           # code/src/* → code/brain.js
+  node test/check.js                  # pass/fail checks (brain, broker commands, form parsing, templates, leaks)
+  node test/conversations.js          # sample chats to read
   ```
+- Deploy = put `code/brain.js` into the Brain node's `/jsCode` on the **draft**, pin-data test, owner OK, publish
+  (details: `v5/REBUILD.md` §8). Changed something in n8n directly? `tools/extract.js` brings it back into the repo.
 - n8n Code nodes run the file as a function body with `$` / `$input`; `test/harness.js` mocks those.
   Inside `.map()` callbacks, don't name a local `_` (the Brain uses `_`-style helpers in minified form).
 - Replies exist in 4 languages (en, hi, mr, hinglish). Change all four together.

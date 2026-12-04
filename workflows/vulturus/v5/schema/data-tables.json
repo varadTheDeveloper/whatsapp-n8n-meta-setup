@@ -1,0 +1,40 @@
+{
+  "_note": "n8n Data Tables used by Vulturus. Create them with exactly these names, columns and types (n8n adds id/createdAt/updatedAt itself). Order does not matter.",
+  "vulturus_properties": {
+    "used_by": "bot (Get Properties, Get All Listings (Broker), Mark Listing (Table)) and listings sync (Upsert ... nodes)",
+    "key": "listing_id",
+    "columns": {
+      "listing_id": "string", "status": "string", "listing_type": "string", "title": "string", "property_type": "string",
+      "bhk": "number", "locality": "string", "address": "string", "price_inr": "number", "deposit": "number",
+      "area_sqft": "number", "furnishing": "string", "image_url": "string", "broker_name": "string", "broker_phone": "string",
+      "description": "string", "landmarks": "string"
+    },
+    "values": {
+      "status": "available | sold | rented | paused  (the bot only shows 'available')",
+      "listing_type": "sale | rent",
+      "price_inr": "sale = total price in rupees; rent = monthly rent in rupees",
+      "deposit": "rent only, rupees",
+      "broker_phone": "digits, with or without 91 (commands compare after adding 91 to 10-digit numbers)"
+    }
+  },
+  "vulturus_sessions": {
+    "used_by": "bot (Get Session, Save Session, Save Guard)",
+    "key": "phone",
+    "columns": {
+      "phone": "string", "customer_name": "string", "lang": "string", "last_intent": "string",
+      "budget_min": "number", "budget_max": "number", "bhk": "number", "locality": "string", "locality_flexible": "boolean",
+      "property_type": "string", "furnishing": "string", "shown": "string", "selected_id": "string",
+      "meeting_date": "string", "meeting_time": "string", "booking_status": "string", "history": "string",
+      "last_message_id": "string", "deal": "string", "recent_ts": "string", "muted_until": "number",
+      "offer_amount": "number", "offer_listing": "string"
+    },
+    "values": {
+      "lang": "en | hi | mr | hinglish",
+      "deal": "buy | rent | '' (empty = bot will ask Buy/Rent with buttons)",
+      "shown": "last list sent: '1|VUL-ID|title;2|VUL-ID|title'",
+      "history": "last ~10 turns: 'U: ... | A: ... ## U: ... | A: ...'",
+      "recent_ts / muted_until": "loop guard (stops bot-to-bot loops and floods)"
+    },
+    "reset": "Deleting all rows makes every number a new customer (intro + Buy/Rent buttons again). Leads, calendar and listings are not affected."
+  }
+}

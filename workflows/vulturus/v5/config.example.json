@@ -1,0 +1,26 @@
+{
+  "_note": "Copy to a PRIVATE place (never commit it), fill every value, then: node tools/render.js --config <path>. See REBUILD.md for where each value comes from.",
+
+  "GUPSHUP_SOURCE_NUMBER": "<GUPSHUP_SOURCE_NUMBER>",
+  "GUPSHUP_APP_NAME": "<GUPSHUP_APP_NAME>",
+  "BROKER_TEMPLATE_ID": "<BROKER_TEMPLATE_ID>",
+  "WEBHOOK_PATH": "<WEBHOOK_PATH>",
+  "CALENDAR_ID": "<CALENDAR_ID>",
+  "LEADS_SHEET_ID": "<LEADS_SHEET_ID>",
+  "PROPERTIES_SHEET_ID": "<PROPERTIES_SHEET_ID>",
+  "BROKER_FORM_RESPONSES_SHEET_ID": "<BROKER_FORM_RESPONSES_SHEET_ID>",
+  "BROKER_FORM_RESPONSES_SHEET_GID": "<BROKER_FORM_RESPONSES_SHEET_GID>",
+  "SESSIONS_DATA_TABLE_ID": "<SESSIONS_DATA_TABLE_ID>",
+  "PROPERTIES_DATA_TABLE_ID": "<PROPERTIES_DATA_TABLE_ID>",
+  "ADMIN_PHONES": "<ADMIN_PHONES>",
+  "META_PHONE_NUMBER_ID": "<META_PHONE_NUMBER_ID>",
+
+  "credentials": {
+    "httpHeaderAuth": { "id": "", "name": "Gupshup API key" },
+    "openAiApi": { "id": "", "name": "OpenAI account" },
+    "googleCalendarOAuth2Api": { "id": "", "name": "Google Calendar account" },
+    "googleSheetsOAuth2Api": { "id": "", "name": "Google Sheets account" },
+    "googleSheetsTriggerOAuth2Api": { "id": "", "name": "Google Sheets Trigger account" },
+    "googleDriveOAuth2Api": { "id": "", "name": "Google Drive account" }
+  }
+}

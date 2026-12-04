@@ -1,3 +1,5 @@
+> **Superseded (2026-12-01): all of this was finished and went live. The current system is in [`../v5/`](../v5/README.md).**
+
 # Vulturus v5 — rent support + faster replies (WORK IN PROGRESS, NOT LIVE)
 
 Requested by the owner on 2026-12-01:
