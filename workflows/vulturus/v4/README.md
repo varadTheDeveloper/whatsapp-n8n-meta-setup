@@ -1,3 +1,5 @@
+> **Historical (replaced on 2026-12-01).** The live system is now [`../v5/`](../v5/README.md).
+
 # Vulturus v4 — "broker brain" (live since 2026-11-21)
 
 WhatsApp real-estate assistant for Pune, running in n8n with WhatsApp through **Gupshup** (not Meta's app directly).

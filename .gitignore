@@ -1,3 +1,8 @@
 .env
 *.local
 node_modules/
+
+# Vulturus: real values and rendered workflows never go in this public repo
+config.json
+**/dist/
+*.raw.json
